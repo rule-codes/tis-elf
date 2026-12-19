@@ -25,6 +25,7 @@ Class: standard.
 - `TIS.ELF.File` (struct)
 - `TIS.ELF.Machine` (enum)
 - `TIS.ELF.Relocation` (struct)
+- `TIS.ELF.Relocation.AArch64` (enum)
 - `TIS.ELF.Relocation.AMD64` (enum)
 - `TIS.ELF.Section` (struct)
 - `TIS.ELF.Symbol` (struct)
