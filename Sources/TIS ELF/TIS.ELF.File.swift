@@ -1,5 +1,5 @@
 extension TIS.ELF {
-    @frozen public struct File: Sendable {
+    @frozen public struct File {
         public let bytes: [UInt8]
         public let type: UInt16
         public let machine: UInt16
@@ -115,3 +115,6 @@ extension TIS.ELF.File {
         return symbols
     }
 }
+
+extension TIS.ELF.File: Swift.Equatable {}
+extension TIS.ELF.File: Swift.Hashable {}

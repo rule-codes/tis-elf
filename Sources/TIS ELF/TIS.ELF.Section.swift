@@ -1,5 +1,5 @@
 extension TIS.ELF {
-    @frozen public struct Section: Sendable, Hashable {
+    @frozen public struct Section: Hashable {
         public let name: String
         public let type: UInt32
         public let flags: UInt64

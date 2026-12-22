@@ -1,5 +1,5 @@
 extension TIS.ELF {
-    @frozen public struct Relocation: Sendable, Hashable {
+    @frozen public struct Relocation: Hashable {
         public let offset: UInt64
         public let symbol: UInt32
         public let type: UInt32

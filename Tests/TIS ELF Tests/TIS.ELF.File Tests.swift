@@ -119,3 +119,29 @@ extension `TIS.ELF.File Tests`.Test.`Edge Case` {
         #expect(throws: TIS.ELF.Error.truncated) { try TIS.ELF.File([0x7F, 0x45, 0x4C, 0x46]) }
     }
 }
+
+extension `TIS.ELF.File Tests`.Test.`Edge Case` {
+    @Test
+    func `a symbol with an extended section index takes it from the index table`() throws {
+        var bytes = `TIS.ELF.File Tests`.object
+        let shndx = 64 + 8 + 24 + 2 * 24 + 6
+        bytes[shndx] = 0xFF
+        bytes[shndx + 1] = 0xFF
+        bytes[60] = 7
+        let indices = bytes.count + 64
+        for (value, width) in [(0, 4), (18, 4), (0, 8), (0, 8), (indices, 8), (12, 8), (3, 4), (0, 4), (1, 8), (4, 8)] {
+            bytes += (0..<width).map { UInt8(truncatingIfNeeded: value >> (8 * $0)) }
+        }
+        bytes += [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+        let file = try TIS.ELF.File(bytes)
+        #expect(file.symbols[2].section == 1)
+    }
+
+    @Test
+    func `a weak symbol is external and a section symbol is not`() {
+        let weak = TIS.ELF.Symbol(name: "w", info: 0x20, other: 0, section: 1, value: 0, size: 0)
+        let section = TIS.ELF.Symbol(name: "", info: 0x03, other: 0, section: 1, value: 0, size: 0)
+        #expect(weak.isExternal && !weak.isSection)
+        #expect(!section.isExternal && section.isSection)
+    }
+}
