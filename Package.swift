@@ -15,12 +15,16 @@ let package = Package(
         .library(name: "TIS ELF", targets: ["TIS ELF"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/tis", branch: "main")
+        .package(url: "https://github.com/rule-codes/tis", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
             name: "TIS ELF",
-            dependencies: [.product(name: "TIS", package: "tis")]
+            dependencies: [
+                .product(name: "TIS", package: "tis"),
+                .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
+            ]
         ),
         .testTarget(
             name: "TIS ELF Tests",
