@@ -1,4 +1,7 @@
+internal import Product_Macro
+
 extension TIS.ELF {
+    @Memberwise
     @frozen public struct Section: Hashable {
         public let name: String
         public let type: UInt32
@@ -8,26 +11,6 @@ extension TIS.ELF {
         public let link: UInt32
         public let info: UInt32
         public let relocations: [Relocation]
-
-        public init(
-            name: String,
-            type: UInt32,
-            flags: UInt64,
-            offset: UInt64,
-            size: UInt64,
-            link: UInt32,
-            info: UInt32,
-            relocations: [Relocation]
-        ) {
-            self.name = name
-            self.type = type
-            self.flags = flags
-            self.offset = offset
-            self.size = size
-            self.link = link
-            self.info = info
-            self.relocations = relocations
-        }
     }
 }
 
