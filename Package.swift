@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "TIS ELF", targets: ["TIS ELF"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/tis", branch: "main"),
+        .package(url: "https://github.com/rule-codes/tis-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
@@ -23,7 +23,7 @@ let package = Package(
         .target(
             name: "TIS ELF",
             dependencies: [
-                .product(name: "TIS", package: "tis"),
+                .product(name: "TIS", package: "tis-publications"),
                 .product(name: "Standard Library Extensions", package: "standard-library-extensions"),
                 .product(name: "Product Macro", package: "product"),
             ]
