@@ -1,5 +1,5 @@
 extension TIS.ELF {
-    @frozen public enum Machine {}
+    public enum Machine {}
 }
 
 extension TIS.ELF.Machine {

@@ -1,5 +1,5 @@
 extension TIS.ELF.Relocation {
-    @frozen public enum AArch64 {}
+    public enum AArch64 {}
 }
 
 extension TIS.ELF.Relocation.AArch64 {

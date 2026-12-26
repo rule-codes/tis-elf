@@ -1,3 +1,3 @@
 extension TIS {
-    @frozen public enum ELF {}
+    public enum ELF {}
 }

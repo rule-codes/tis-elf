@@ -1,5 +1,5 @@
 extension TIS.ELF.Relocation {
-    @frozen public enum AMD64 {}
+    public enum AMD64 {}
 }
 
 extension TIS.ELF.Relocation.AMD64 {
